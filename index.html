@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nexum Edu — Presentación Ejecutiva</title>
+
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0e1a33;
+      --card:#0f1b2f;
+      --ink:#eaf2ff;
+      --muted:#b8c7e6;
+      --accent:#00e676;   /* verde */
+      --accent2:#3d7dff;  /* azul */
+      --accent3:#ffb020;  /* naranja */
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1100px 700px at 10% -10%, rgba(0,230,118,.22), transparent 55%),
+        radial-gradient(900px 600px at 110% 10%, rgba(61,125,255,.24), transparent 55%),
+        radial-gradient(900px 600px at 50% 120%, rgba(255,176,32,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      line-height:1.35;
+    }
+
+    .wrap{max-width:1020px;margin:0 auto;padding:28px 16px 88px}
+    a{color:inherit}
+
+    .hero{
+      padding:22px 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+
+    .title{
+      margin:16px 0 10px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height:1.02;
+      letter-spacing:-.8px;
+    }
+
+    .spark{
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      font-weight:900;
+    }
+
+    .subtitle{
+      margin:0 0 16px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      gap:14px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .card{
+      grid-column: span 12;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background: rgba(15,27,47,.72);
+      box-shadow: 0 10px 30px rgba(0,0,0,.28);
+      padding:18px;
+    }
+
+    @media(min-width:860px){
+      .card.half{grid-column: span 6;}
+      .card.third{grid-column: span 4;}
+      .card.twothirds{grid-column: span 8;}
+    }
+
+    h2{
+      margin:0 0 10px;
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing:-.3px;
+    }
+
+    p{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+
+    .pillrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(0,0,0,.18);
+      color: var(--ink);
+      font-weight:800;
+    }
+
+    .check{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .check .item{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.14);
+    }
+
+    .kpi{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.16);
+      margin-top:10px;
+    }
+
+    .big{
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight:900;
+    }
+
+    /* CTA Elegante */
+    .ctaBar{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      background: rgba(0,0,0,.18);
+      padding:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .ctaText{
+      min-width: 260px;
+      flex:1 1 320px;
+    }
+
+    .ctaText b{display:block;font-size:16px}
+    .ctaText span{color:var(--muted)}
+
+    .btnWA{
+      flex:0 0 auto;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(0,230,118,.24), rgba(61,125,255,.18));
+      color: var(--ink);
+      font-weight:950;
+      text-decoration:none;
+      box-shadow: 0 10px 26px rgba(0,0,0,.26);
+      transition: transform .12s ease, filter .12s ease;
+      white-space:nowrap;
+    }
+
+    .btnWA:hover{transform: translateY(-1px); filter:brightness(1.06)}
+    .btnWA:active{transform: translateY(0px); filter:brightness(0.98)}
+
+    .btnGhost{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.12);
+      color: var(--muted);
+      font-weight:850;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+
+    .toolsGrid{
+      margin-top:12px;
+      display:grid;
+      gap:12px;
+      grid-template-columns: repeat(1, 1fr);
+    }
+    @media(min-width:760px){
+      .toolsGrid{grid-template-columns: repeat(3, 1fr);}
+    }
+    .tool{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background: rgba(0,0,0,.14);
+      padding:14px;
+    }
+    .tool h3{margin:0 0 6px;font-size:18px}
+    .tool p{margin:0;color:var(--muted)}
+
+    .footer{
+      margin-top:18px;
+      padding:16px 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background: rgba(0,0,0,.14);
+      text-align:center;
+    }
+    .micro{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="badge">🌱 <span><b>Nexum Edu</b> · SaaS educativo</span> <span class="muted">— escuelas de Tecnología Educativa + IA</span></div>
+
+      <!-- CTA INICIAL -->
+      <div class="ctaBar" style="margin-top:14px;">
+        <div class="ctaText">
+          <b>📲 ¿Querés tu escuela lista en días, no en meses?</b>
+          <span>Escribime por WhatsApp y te muestro cómo se arma tu Nexum Edu (sin tecnicismos, con IA como copiloto).</span>
+        </div>
+
+        <!-- WhatsApp: número en formato internacional sin signos -->
+        <a class="btnWA"
+           href="https://wa.me/5491166416777?text=Hola%20Prof.%20Ing.%20V%C3%ADctor%2C%20quiero%20informaci%C3%B3n%20para%20crear%20mi%20escuela%20con%20Nexum%20Edu.%20%F0%9F%8C%B1%F0%9F%9A%80"
+           target="_blank" rel="noopener">
+          🟢 Hablar por WhatsApp
+        </a>
+
+        <a class="btnGhost" href="#herramientas">Ver el sistema ⚙️</a>
+      </div>
+
+      <h1 class="title">
+        Construí tu propia <span class="spark">Escuela de Tecnología Educativa + IA</span><br/>
+        con un sistema simple, moderno y escalable 🚀
+      </h1>
+
+      <p class="subtitle">
+        Nexum Edu es un <b>SaaS</b> que te guía paso a paso para crear una escuela real:
+        contenidos, aulas, web, inscripciones, comunidad y evidencias… todo con <b>IA como copiloto</b>.
+        <br/><span class="muted">Sí: podés crear sin necesidad de saber programar.</span>
+      </p>
+
+      <div class="pillrow">
+        <div class="pill">🧠 IA te acompaña</div>
+        <div class="pill">🏫 Escuela lista para lanzar</div>
+        <div class="pill">📈 Diseñada para escalar</div>
+        <div class="pill">😌 Sin herramientas raras</div>
+      </div>
+    </section>
+
+    <!-- MARCA BLANCA -->
+    <section class="grid">
+      <div class="card half">
+        <h2>🎨 Marca Blanca: tu escuela, tu nombre</h2>
+        <p class="muted">Esto es clave: el docente no compra “un curso”. Se ve construyendo su propia escuela.</p>
+
+        <div class="divider"></div>
+
+        <p class="big">🏫 Nombre de la Escuela: __________________________</p>
+        <p class="big">👩‍🏫 Director/a – Docente: __________________________</p>
+        <p class="big">📍 Ciudad / País: __________________________</p>
+        <p class="big">💬 WhatsApp de contacto: __________________________</p>
+
+        <div class="divider"></div>
+        <p><b>Frase de poder:</b> “Educación con propósito · Tecnología con alma · IA como copiloto 🤖✨”</p>
+      </div>
+
+      <div class="card half">
+        <h2>🎯 ¿Qué problema resolvemos?</h2>
+        <p class="muted">Lo que frena a la mayoría no es la falta de ganas… es el desorden.</p>
+
+        <div class="check">
+          <div class="item"><span>✅</span><span><b>Sin estructura:</b> “No sé por dónde arrancar.”</span></div>
+          <div class="item"><span>✅</span><span><b>Miedo a lo técnico:</b> “Esto es para programadores.”</span></div>
+          <div class="item"><span>✅</span><span><b>Caos de herramientas:</b> “Tengo mil cosas sueltas.”</span></div>
+          <div class="item"><span>✅</span><span><b>No escalar:</b> “No puedo con más alumnos.”</span></div>
+        </div>
+
+        <div class="kpi">
+          <div style="font-size:26px;">⚙️</div>
+          <div>
+            <b>Nexum Edu ordena todo</b><br/>
+            <span class="muted">y convierte una idea educativa en una escuela funcionando.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ ES / QUÉ NO ES -->
+    <section class="grid">
+      <div class="card twothirds">
+        <h2>🧩 ¿Qué es Nexum Edu?</h2>
+        <p class="big">Un sistema SaaS que construye escuelas de Tecnología Educativa + IA.</p>
+        <p class="muted">
+          Te entrega la arquitectura, las plantillas y la guía para crear una escuela moderna usando herramientas conocidas,
+          con IA asistiendo diseño, planificación, materiales, evaluaciones y comunicación.
+        </p>
+
+        <div class="kpi">
+          <div style="font-size:26px;">🤖</div>
+          <div>
+            <b>La IA no es un extra</b><br/>
+            <span class="muted">es el copiloto permanente: te ayuda a crear, enseñar y adaptar sin saber programar.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card third">
+        <h2>🚫 ¿Qué NO es?</h2>
+        <div class="check">
+          <div class="item"><span>❌</span><span>No es franquicia</span></div>
+          <div class="item"><span>❌</span><span>No es un curso técnico pesado</span></div>
+          <div class="item"><span>❌</span><span>No te quita identidad</span></div>
+          <div class="item"><span>❌</span><span>No usa plataformas raras</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 HERRAMIENTAS -->
+    <section id="herramientas" class="grid">
+      <div class="card">
+        <h2>🧰 Las 6 herramientas (mundialmente conocidas) que hacen magia real</h2>
+        <p class="muted">Seis herramientas. Un solo sistema. Cero complicación innecesaria.</p>
+
+        <div class="toolsGrid">
+          <div class="tool">
+            <h3>📚 Google Classroom</h3>
+            <p>Tu aula digital: clases, tareas, seguimiento.</p>
+          </div>
+          <div class="tool">
+            <h3>☁️ Google Drive</h3>
+            <p>Tu biblioteca: contenidos, recursos, evidencias.</p>
+          </div>
+          <div class="tool">
+            <h3>🌐 Google Sites</h3>
+            <p>Tu web oficial: presencia profesional y simple.</p>
+          </div>
+          <div class="tool">
+            <h3>📝 Google Forms</h3>
+            <p>Inscripciones, diagnósticos, evaluaciones y orden.</p>
+          </div>
+          <div class="tool">
+            <h3>🎥 Canal de YouTube</h3>
+            <p>Los alumnos explican lo aprendido: aprender enseñando 🧠⚡</p>
+          </div>
+          <div class="tool">
+            <h3>💬 WhatsApp</h3>
+            <p>La parte humana: comunidad, soporte y cercanía.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUIÉN -->
+    <section class="grid">
+      <div class="card half">
+        <h2>👥 ¿Para quién es Nexum Edu?</h2>
+        <div class="check">
+          <div class="item"><span>👩‍🏫</span><span><b>Docentes</b> (primaria, secundaria, adultos)</span></div>
+          <div class="item"><span>🧑‍🔧</span><span><b>Técnicos / profesionales</b> que quieren enseñar</span></div>
+          <div class="item"><span>🚀</span><span><b>Emprendedores</b> que buscan un modelo educativo escalable</span></div>
+          <div class="item"><span>🧓</span><span><b>Personas +40</b> que quieren reconversión digital con sentido</span></div>
+        </div>
+      </div>
+
+      <div class="card half">
+        <h2>💡 ¿Qué se logra al final?</h2>
+        <p class="big">Una escuela viva, ordenada y lista para crecer.</p>
+        <div class="check">
+          <div class="item"><span>🏫</span><span>Tu escuela con identidad (marca blanca)</span></div>
+          <div class="item"><span>🧭</span><span>Ruta clara: qué hacer y cuándo</span></div>
+          <div class="item"><span>📦</span><span>Contenido + plantillas + estructura</span></div>
+          <div class="item"><span>🤖</span><span>IA ayudando a crear sin programar</span></div>
+          <div class="item"><span>📈</span><span>Sistema pensado para escalar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="footer">
+      <p class="big">✨ Nexum Edu no es teoría: es una escuela funcionando.</p>
+      <p class="muted">El conocimiento se siembra 🌱 · La escuela nace 🏫 · El futuro se construye 🚀</p>
+
+      <div class="ctaBar" style="margin-top:14px;">
+        <div class="ctaText">
+          <b>📲 ¿Querés que armemos tu escuela Nexum Edu?</b>
+          <span>Mandame “QUIERO MI ESCUELA” y te paso el paso a paso para empezar hoy.</span>
+        </div>
+
+        <a class="btnWA"
+           href="https://wa.me/5491166416777?text=Hola%20Prof.%20Ing.%20V%C3%ADctor%2C%20QUIERO%20MI%20ESCUELA%20con%20Nexum%20Edu.%20%F0%9F%8C%B1%F0%9F%9A%80"
+           target="_blank" rel="noopener">
+          🟢 Escribir por WhatsApp
+        </a>
+      </div>
+
+      <p class="micro" style="margin-top:12px;">
+        Tip: esta página funciona perfecta para enviar por WhatsApp, subir a Google Sites o publicar en un hosting simple.
+      </p>
+    </section>
+
+  </div>
+</body>
+</html>
